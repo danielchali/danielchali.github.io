@@ -2587,6 +2587,14 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 @media (max-width: 768px) {
+  /* Keep water overlays and balloons off small screens. */
+  .water-canvas,
+  .water-page-wash,
+  .ripple,
+  .floating-item.balloon {
+    display: none !important;
+  }
+
   .floating-item:nth-child(n + 6) {
     display: none;
   }

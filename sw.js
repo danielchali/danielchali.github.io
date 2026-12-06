@@ -1,4 +1,4 @@
-const CACHE_NAME = 'danielchali-site-v2';
+const CACHE_NAME = 'danielchali-site-v3';
 
 const PRECACHE_URLS = [
   './',

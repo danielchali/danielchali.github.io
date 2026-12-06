@@ -8,6 +8,7 @@
 
   // Check if reduced motion is preferred
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobileViewport = () => window.matchMedia('(max-width: 768px)').matches;
 
   class WaterSimulation {
     constructor() {
@@ -186,6 +187,7 @@
     initNavigationWaterWaves() {
       // When clicking internal links, create an expansive water ripple before navigating
       document.addEventListener('click', (e) => {
+        if (isMobileViewport()) return;
         const link = e.target.closest('a');
         if (!link) return;
 
@@ -330,9 +332,14 @@
   }
 
   // Initialize WaterSimulation when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => new WaterSimulation());
-  } else {
+  const initializeWaterSimulation = () => {
+    if (isMobileViewport()) return;
     new WaterSimulation();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeWaterSimulation, { once: true });
+  } else {
+    initializeWaterSimulation();
   }
 })();
