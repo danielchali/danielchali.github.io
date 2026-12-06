@@ -1990,17 +1990,21 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero-inner {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
     position: relative;
   }
 
   .hero-image {
-    position: absolute;
-    top: 40px;
-    right: 0;
-    width: 150px;
-    height: 150px;
-    margin: 0;
+    position: relative;
+    top: auto;
+    right: auto;
+    order: -1;
+    width: 100%;
+    height: 132px;
+    margin: 0 0 18px;
   }
 
   .hero-text {
@@ -2011,8 +2015,9 @@ h1, h2, h3, h4, h5, h6 {
 
   .hero-badge,
   .hero h1 {
-    align-self: flex-start;
-    width: calc(100% - 166px);
+    align-self: center;
+    width: 100%;
+    text-align: center;
   }
 
   .hero-badge,
@@ -2030,15 +2035,16 @@ h1, h2, h3, h4, h5, h6 {
   }
 
   .hero-image-wrapper {
-    width: 150px;
-    height: 150px;
+    width: 112px;
+    height: 112px;
     max-width: 100%;
     max-height: none;
+    animation: none;
   }
 
   .hero-circle-halo {
-    width: 172px;
-    height: 172px;
+    width: 132px;
+    height: 132px;
     max-width: 100%;
     max-height: none;
   }
@@ -2166,14 +2172,16 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 480px) {
   .hero-image {
-    top: 40px;
-    width: 82px;
-    height: 82px;
+    top: auto;
+    right: auto;
+    width: 100%;
+    height: 96px;
+    margin-bottom: 14px;
   }
 
   .hero-badge,
   .hero h1 {
-    width: calc(100% - 94px);
+    width: 100%;
   }
 
   .hero-image-wrapper {
